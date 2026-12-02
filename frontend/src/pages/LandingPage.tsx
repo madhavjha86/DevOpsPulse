@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -38,6 +38,11 @@ export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const [activeTabPreview, setActiveTabPreview] = useState<'cicd' | 'security' | 'sre' | 'finops' | 'iac'>('cicd');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  useEffect(() => {
+    document.title =
+      'DevOpsPulse: Autonomous AI-Powered Observability, FinOps Cost Optimizer & Cloud Reliability Platform';
+  }, []);
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
@@ -177,9 +182,9 @@ export const LandingPage: React.FC = () => {
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           {/* Announcement pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/80 px-4 py-1.5 text-xs font-bold text-[#7C3AED] shadow-xs mb-6 backdrop-blur-xs">
-            <Sparkles className="h-3.5 w-3.5 text-purple-600 animate-pulse" />
-            <span>DevOpsPulse 2.0 • The Autonomous All-in-One Cloud & DevOps Platform</span>
+          <div className="inline-flex max-w-4xl items-center gap-2 rounded-full border border-purple-200 bg-white/80 px-4 py-1.5 text-xs font-bold text-[#7C3AED] shadow-xs mb-6 backdrop-blur-xs">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-purple-600 animate-pulse" />
+            <span>DevOpsPulse: Autonomous AI-Powered Observability, FinOps Cost Optimizer &amp; Cloud Reliability Platform</span>
           </div>
 
           <h1 className="mx-auto max-w-4xl text-3xl font-black tracking-tight sm:text-5xl lg:text-6xl text-slate-900 leading-[1.12]">
