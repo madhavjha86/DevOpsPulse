@@ -160,15 +160,17 @@ export const Footer: React.FC = () => {
       {/* Info Modal */}
       {modal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          onClick={() => setModal(null)}
         >
-          <div
-            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <button
+            type="button"
+            aria-label="Close dialog backdrop"
+            onClick={() => setModal(null)}
+            className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm cursor-default"
+          />
+          <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between gap-4 mb-3">
               <h3 className="text-base font-bold text-slate-900">{MODAL_CONTENT[modal].title}</h3>
               <button

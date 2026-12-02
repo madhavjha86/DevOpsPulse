@@ -52,6 +52,15 @@ const KNOWN_COMMANDS = [
   'uname -a',
 ];
 
+let terminalLineSeq = 0;
+const nextLineId = (): string => {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  terminalLineSeq += 1;
+  return `term-line-${Date.now()}-${terminalLineSeq}`;
+};
+
 export default function WebTerminalPage() {
   const [targets, setTargets] = useState<TerminalTargetItem[]>([]);
   const [selectedTarget, setSelectedTarget] = useState<TerminalTargetItem | null>(null);
@@ -157,7 +166,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'stdout',
           text: `${currentLine}^C`,
         },
@@ -186,7 +195,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         ...(currentLine.length > 0
-          ? [{ id: Math.random().toString(36).substring(7), type: 'stdout' as const, text: currentLine }]
+          ? [{ id: nextLineId(), type: 'stdout' as const, text: currentLine }]
           : []),
         {
           id: res.session_id,
@@ -203,7 +212,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'stderr',
           text: `bash: ${err?.response?.data?.detail || err.message || 'failed to write file'}`,
           exitCode: 1,
@@ -225,7 +234,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'stdout',
           text: lineText,
         },
@@ -243,7 +252,7 @@ export default function WebTerminalPage() {
     setHistoryIndex(-1);
 
     const promptText = getPromptText();
-    const promptEntryId = Math.random().toString(36).substring(7);
+    const promptEntryId = nextLineId();
 
     // 1. Immediately print the command prompt line in continuous flow
     setLines((prev) => [
@@ -266,7 +275,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'system',
           text: `(Writing to '${filename}' — type lines, then press Ctrl+D to save or Ctrl+C to cancel)`,
         },
@@ -304,7 +313,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'system',
           text: helpText,
         },
@@ -319,7 +328,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'system',
           text: histText,
         },
@@ -354,7 +363,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'stderr',
           text: `bash: ${err?.response?.data?.detail || err.message || 'command execution failed'}`,
           exitCode: 1,
@@ -394,7 +403,7 @@ export default function WebTerminalPage() {
       setLines((prev) => [
         ...prev,
         {
-          id: Math.random().toString(36).substring(7),
+          id: nextLineId(),
           type: 'prompt-cmd',
           prompt: promptText,
           text: command + '^C',

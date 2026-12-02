@@ -357,16 +357,18 @@ export const FeaturesBento: React.FC = () => {
       {/* Feature Detail Modal */}
       {selectedFeature && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="feature-modal-title"
-          onClick={() => setSelectedFeature(null)}
         >
-          <div
-            className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <button
+            type="button"
+            aria-label="Close modal backdrop"
+            onClick={() => setSelectedFeature(null)}
+            className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm cursor-default"
+          />
+          <div className="relative z-10 w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div

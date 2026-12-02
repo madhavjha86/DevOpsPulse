@@ -322,14 +322,17 @@ class TerminalService:
             return "", 0
 
         # 3. echo "..." > file OR echo "..." >> file
-        redir_match = re.match(
-            r"^echo(?:\s+(?:\"([^\"]*)\"|'([^']*)'|(.*?)))?\s*(>>|>)\s*([^\s]+)$", cmd
-        )
-        if redir_match:
-            text = redir_match.group(1) or redir_match.group(2) or redir_match.group(3) or ""
-            op = redir_match.group(4)
-            target_file = redir_match.group(5)
-            return cls._write_virtual_file(fs, target_file, text + "\n", op == ">>", now_time_str)
+        if (cmd_lower.startswith("echo ") or cmd_lower == "echo") and ">" in cmd:
+            op = ">>" if ">>" in cmd else ">"
+            left_part, _, right_part = cmd.rpartition(op)
+            target_file = right_part.strip()
+            if target_file and not any(ch.isspace() for ch in target_file):
+                raw_text = left_part[4:].strip()
+                if (raw_text.startswith('"') and raw_text.endswith('"')) or (
+                    raw_text.startswith("'") and raw_text.endswith("'")
+                ):
+                    raw_text = raw_text[1:-1]
+                return cls._write_virtual_file(fs, target_file, raw_text + "\n", op == ">>", now_time_str)
 
         # 4. Standard echo
         if cmd.startswith("echo ") or cmd == "echo":
@@ -460,10 +463,10 @@ class TerminalService:
                 if filename in fs:
                     code = fs[filename].get("content", "")
                     prints = re.findall(
-                        r"print\s*\(\s*(?:['\"](.*?)['\"]|(.*?))\s*\)", code
+                        r"print\((?:\"([^\"]*)\"|'([^']*)'|([^)\n]*))\)", code
                     )
                     if prints:
-                        output_lines = [p[0] or p[1] for p in prints]
+                        output_lines = [(p[0] or p[1] or p[2]).strip() for p in prints]
                         return "\n".join(output_lines) + "\n", 0
                     return f"[Python 3.12] Executed {filename} successfully (no output)\n", 0
                 return f"python: can't open file '{filename}': [Errno 2] No such file or directory\n", 2
