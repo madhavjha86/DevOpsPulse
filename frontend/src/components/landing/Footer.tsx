@@ -26,50 +26,48 @@ export const Footer: React.FC = () => {
   const [modal, setModal] = useState<InfoModalType>(null);
 
   return (
-    <footer className="border-t border-white/10 bg-[#040714] text-slate-400">
+    <footer className="border-t border-slate-200 bg-white text-slate-600">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-[#7C3AED] to-[#6D28D9] text-white shadow-sm">
                 <Activity className="h-5 w-5" />
               </div>
               <div>
-                <span className="text-base font-extrabold text-white">DevOpsPulse</span>
-                <p className="text-[11px] text-cyan-300">From Code to Cloud, Automatically.</p>
+                <span className="text-base font-extrabold text-slate-900">DevOpsPulse</span>
+                <p className="text-[11px] font-semibold text-[#7C3AED]">From Code to Cloud, Automatically.</p>
               </div>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-xs text-slate-500 leading-relaxed max-w-sm">
               DevOpsPulse: Autonomous AI-Powered Observability, FinOps Cost Optimizer &amp; Cloud Reliability Platform.
             </p>
           </div>
 
           {/* Link Columns */}
           <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs">
-            {/* Product */}
             <div className="space-y-3">
-              <h3 className="font-bold uppercase tracking-wider text-white text-[11px]">Product</h3>
+              <h3 className="font-bold uppercase tracking-wider text-slate-900 text-[11px]">Product</h3>
               <ul className="space-y-2">
-                <li><a href="#features" className="hover:text-cyan-300 transition-colors">Features</a></li>
-                <li><a href="#preview" className="hover:text-cyan-300 transition-colors">Observability</a></li>
-                <li><a href="#finops" className="hover:text-cyan-300 transition-colors">FinOps</a></li>
-                <li><a href="#how-it-works" className="hover:text-cyan-300 transition-colors">CI/CD</a></li>
-                <li><a href="#reliability" className="hover:text-cyan-300 transition-colors">Infrastructure</a></li>
-                <li><a href="#ai-copilot" className="hover:text-cyan-300 transition-colors">AI Copilot</a></li>
+                <li><a href="#features" className="hover:text-[#7C3AED] transition-colors">Features</a></li>
+                <li><a href="#preview" className="hover:text-[#7C3AED] transition-colors">Observability</a></li>
+                <li><a href="#finops" className="hover:text-[#7C3AED] transition-colors">FinOps</a></li>
+                <li><a href="#how-it-works" className="hover:text-[#7C3AED] transition-colors">CI/CD</a></li>
+                <li><a href="#reliability" className="hover:text-[#7C3AED] transition-colors">Infrastructure</a></li>
+                <li><a href="#ai-copilot" className="hover:text-[#7C3AED] transition-colors">AI Copilot</a></li>
               </ul>
             </div>
 
-            {/* Resources */}
             <div className="space-y-3">
-              <h3 className="font-bold uppercase tracking-wider text-white text-[11px]">Resources</h3>
+              <h3 className="font-bold uppercase tracking-wider text-slate-900 text-[11px]">Resources</h3>
               <ul className="space-y-2">
                 <li>
                   <a
                     href="https://github.com/madhavjha86/DevOpsPulse#readme"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+                    className="inline-flex items-center gap-1 hover:text-[#7C3AED] transition-colors"
                   >
                     <span>Documentation</span>
                     <ExternalLink className="h-3 w-3" />
@@ -80,7 +78,7 @@ export const Footer: React.FC = () => {
                     href="https://github.com/madhavjha86/DevOpsPulse/tree/main/docs/architecture"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+                    className="inline-flex items-center gap-1 hover:text-[#7C3AED] transition-colors"
                   >
                     <span>Architecture</span>
                     <ExternalLink className="h-3 w-3" />
@@ -91,7 +89,7 @@ export const Footer: React.FC = () => {
                     href="https://github.com/madhavjha86/DevOpsPulse"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+                    className="inline-flex items-center gap-1 hover:text-[#7C3AED] transition-colors"
                   >
                     <span>GitHub</span>
                     <ExternalLink className="h-3 w-3" />
@@ -101,7 +99,7 @@ export const Footer: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setModal('api')}
-                    className="hover:text-cyan-300 transition-colors text-left"
+                    className="hover:text-[#7C3AED] transition-colors text-left"
                   >
                     API Documentation
                   </button>
@@ -109,33 +107,31 @@ export const Footer: React.FC = () => {
               </ul>
             </div>
 
-            {/* Company */}
             <div className="space-y-3">
-              <h3 className="font-bold uppercase tracking-wider text-white text-[11px]">Company</h3>
+              <h3 className="font-bold uppercase tracking-wider text-slate-900 text-[11px]">Company</h3>
               <ul className="space-y-2">
-                <li><a href="#why-devopspulse" className="hover:text-cyan-300 transition-colors">About DevOpsPulse</a></li>
+                <li><a href="#why-devopspulse" className="hover:text-[#7C3AED] transition-colors">About DevOpsPulse</a></li>
                 <li>
                   <button
                     type="button"
                     onClick={() => setModal('contact')}
-                    className="hover:text-cyan-300 transition-colors text-left"
+                    className="hover:text-[#7C3AED] transition-colors text-left"
                   >
                     Contact
                   </button>
                 </li>
-                <li><a href="#roadmap" className="hover:text-cyan-300 transition-colors">Project Information</a></li>
+                <li><a href="#roadmap" className="hover:text-[#7C3AED] transition-colors">Project Information</a></li>
               </ul>
             </div>
 
-            {/* Legal */}
             <div className="space-y-3">
-              <h3 className="font-bold uppercase tracking-wider text-white text-[11px]">Legal</h3>
+              <h3 className="font-bold uppercase tracking-wider text-slate-900 text-[11px]">Legal</h3>
               <ul className="space-y-2">
                 <li>
                   <button
                     type="button"
                     onClick={() => setModal('privacy')}
-                    className="hover:text-cyan-300 transition-colors text-left"
+                    className="hover:text-[#7C3AED] transition-colors text-left"
                   >
                     Privacy
                   </button>
@@ -144,18 +140,18 @@ export const Footer: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setModal('terms')}
-                    className="hover:text-cyan-300 transition-colors text-left"
+                    className="hover:text-[#7C3AED] transition-colors text-left"
                   >
                     Terms
                   </button>
                 </li>
-                <li><a href="#security" className="hover:text-cyan-300 transition-colors">Security</a></li>
+                <li><a href="#security" className="hover:text-[#7C3AED] transition-colors">Security</a></li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <span>© 2026 DevOpsPulse. All rights reserved.</span>
           <span>Built with React 18, TypeScript, Tailwind CSS &amp; FastAPI</span>
         </div>
@@ -164,27 +160,27 @@ export const Footer: React.FC = () => {
       {/* Info Modal */}
       {modal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setModal(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-cyan-500/30 bg-[#0A1128] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 mb-3">
-              <h3 className="text-base font-bold text-white">{MODAL_CONTENT[modal].title}</h3>
+              <h3 className="text-base font-bold text-slate-900">{MODAL_CONTENT[modal].title}</h3>
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 aria-label="Close dialog"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {MODAL_CONTENT[modal].body}
             </p>
           </div>

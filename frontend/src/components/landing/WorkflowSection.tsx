@@ -54,18 +54,18 @@ export const WorkflowSection: React.FC = () => {
   const current = STAGES[activeStep];
 
   return (
-    <section id="how-it-works" className="py-20 sm:py-24 border-t border-white/10 bg-[#060B1A]/65 relative">
+    <section id="how-it-works" className="py-20 sm:py-24 border-y border-slate-200/80 bg-white/70 backdrop-blur-sm relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-3xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
                 Planned End-to-End Automation Experience
               </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-black text-white tracking-tight">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
                 One Code Push. An Entire DevOps Workflow.
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                 This 11-stage pipeline illustrates the target autonomous workflow being built across DevOpsPulse. Individual modules for CI/CD, security, containers, observability, and cost visibility are active today, while full zero-touch cloud provisioning and self-healing are in ongoing development.
               </p>
             </div>
@@ -73,7 +73,7 @@ export const WorkflowSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
-              className="self-start md:self-auto inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-xs font-bold text-cyan-300 hover:bg-cyan-500/20 transition-colors shrink-0"
+              className="self-start md:self-auto inline-flex items-center gap-2 rounded-xl border border-purple-200 bg-[#EDE9FE] px-4 py-2 text-xs font-bold text-[#7C3AED] hover:bg-purple-200/60 transition-colors shrink-0"
             >
               {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               <span>{isPlaying ? 'Pause Simulation' : 'Resume Simulation'}</span>
@@ -84,10 +84,9 @@ export const WorkflowSection: React.FC = () => {
         {/* Desktop Horizontal Pipeline */}
         <div className="hidden lg:block glass-dark-card rounded-3xl p-6">
           <div className="relative flex items-center justify-between gap-2 pb-6">
-            {/* Progress Track Line */}
-            <div className="absolute left-6 right-6 top-6 h-0.5 bg-white/10" aria-hidden="true" />
+            <div className="absolute left-6 right-6 top-6 h-0.5 bg-slate-200" aria-hidden="true" />
             <div
-              className="absolute left-6 top-6 h-0.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 transition-all duration-500"
+              className="absolute left-6 top-6 h-0.5 bg-gradient-to-r from-[#7C3AED] via-indigo-500 to-blue-500 transition-all duration-500"
               style={{ width: `calc(${(activeStep / (STAGES.length - 1)) * 100}% - 1.5rem)` }}
               aria-hidden="true"
             />
@@ -109,17 +108,17 @@ export const WorkflowSection: React.FC = () => {
                   <div
                     className={`flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-300 ${
                       isCurrent
-                        ? 'border-cyan-300 bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/35 scale-110'
+                        ? 'border-[#7C3AED] bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] text-white shadow-lg shadow-purple-500/30 scale-110'
                         : isDone
-                        ? 'border-cyan-500/40 bg-cyan-950/70 text-cyan-300'
-                        : 'border-white/15 bg-[#0A1124] text-slate-400 group-hover:border-cyan-500/40 group-hover:text-white'
+                        ? 'border-purple-300 bg-[#EDE9FE] text-[#7C3AED]'
+                        : 'border-slate-200 bg-white text-slate-500 group-hover:border-purple-300 group-hover:text-[#7C3AED]'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
                   <span
                     className={`mt-2.5 text-[11px] font-semibold text-center leading-tight line-clamp-2 ${
-                      isCurrent ? 'text-cyan-300 font-bold' : 'text-slate-400'
+                      isCurrent ? 'text-[#7C3AED] font-bold' : 'text-slate-600'
                     }`}
                   >
                     {stage.step}. {stage.title}
@@ -129,26 +128,25 @@ export const WorkflowSection: React.FC = () => {
             })}
           </div>
 
-          {/* Active Stage Details Strip */}
-          <div className="mt-2 rounded-2xl border border-cyan-500/20 bg-[#050816]/85 p-5 flex items-center justify-between gap-6">
+          <div className="mt-2 rounded-2xl border border-purple-200 bg-[#F5F3FF] p-5 flex items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-black">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white border border-purple-200 text-[#7C3AED] font-black shadow-xs">
                 {current.step}
               </div>
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h3 className="text-base font-bold text-white">{current.title}</h3>
+                  <h3 className="text-base font-bold text-slate-900">{current.title}</h3>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${
                       current.scope === 'Module Active'
-                        ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
-                        : 'border-purple-400/30 bg-purple-500/10 text-purple-200'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                        : 'border-purple-200 bg-white text-[#7C3AED]'
                     }`}
                   >
                     {current.scope}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-slate-300">{current.detail}</p>
+                <p className="mt-1 text-xs text-slate-600">{current.detail}</p>
               </div>
             </div>
             <span className="text-[11px] font-mono text-slate-500 shrink-0">
@@ -172,35 +170,35 @@ export const WorkflowSection: React.FC = () => {
                 }}
                 className={`w-full flex items-start gap-3.5 rounded-2xl border p-4 text-left transition-all ${
                   isCurrent
-                    ? 'border-cyan-400/60 bg-cyan-500/10'
-                    : 'border-white/10 bg-[#080F24]/80'
+                    ? 'border-[#7C3AED] bg-[#F5F3FF] shadow-sm'
+                    : 'border-slate-200 bg-white'
                 }`}
               >
                 <div
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                     isCurrent
-                      ? 'border-cyan-300 bg-cyan-500 text-white'
-                      : 'border-white/10 bg-white/5 text-slate-400'
+                      ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-500'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-white">
+                    <span className="text-xs font-bold text-slate-900">
                       {stage.step}. {stage.title}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                         stage.scope === 'Module Active'
-                          ? 'bg-emerald-500/15 text-emerald-300'
-                          : 'bg-purple-500/15 text-purple-200'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-[#EDE9FE] text-[#7C3AED]'
                       }`}
                     >
                       {stage.scope}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400 leading-relaxed">{stage.detail}</p>
+                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">{stage.detail}</p>
                 </div>
               </button>
             );

@@ -65,17 +65,16 @@ export const SolutionsSection: React.FC = () => {
   return (
     <section id="solutions" className="py-20 sm:py-24 relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Solutions by Role */}
         <div>
           <ScrollReveal>
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
                 Built For Engineering Roles
               </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-black text-white tracking-tight">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
                 Tailored Solutions Across Every Team
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                 Centralized DevOps visibility empowers individual builders, platform operators, and infrastructure leaders alike.
               </p>
             </div>
@@ -90,12 +89,12 @@ export const SolutionsSection: React.FC = () => {
                   delayMs={idx * 40}
                   className={idx === SOLUTIONS.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''}
                 >
-                  <div className="glass-dark-card rounded-2xl p-5 h-full hover:border-cyan-400/40 transition-all">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-400/30 text-cyan-300 mb-3">
+                  <div className="glass-dark-card rounded-2xl p-5 h-full hover:border-purple-300 hover:shadow-md transition-all">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDE9FE] border border-purple-200 text-[#7C3AED] mb-3">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-sm font-bold text-white">{item.role}</h3>
-                    <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">{item.benefit}</p>
+                    <h3 className="text-sm font-bold text-slate-900">{item.role}</h3>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{item.benefit}</p>
                   </div>
                 </ScrollReveal>
               );
@@ -103,17 +102,16 @@ export const SolutionsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Why DevOpsPulse */}
-        <div id="why-devopspulse" className="rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-[#081028] to-[#050816] p-6 sm:p-10">
+        <div id="why-devopspulse" className="rounded-3xl border border-purple-200 bg-gradient-to-br from-[#F5F3FF] via-white to-blue-50/70 p-6 sm:p-10 shadow-lg shadow-purple-500/5">
           <ScrollReveal>
             <div className="max-w-3xl mx-auto text-center mb-10">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-purple-300">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
                 Architectural Approach
               </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-black text-white tracking-tight">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
                 One Platform. Connected Operations.
               </h2>
-              <p className="mt-3 text-sm text-slate-300 leading-relaxed">
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
                 Many established enterprise tools provide overlapping capabilities individually. DevOpsPulse focuses on simplified open-source integration, extensible customization, and a research-oriented automation architecture uniting delivery, observability, and cost awareness.
               </p>
             </div>
@@ -124,10 +122,10 @@ export const SolutionsSection: React.FC = () => {
               const Icon = prop.icon;
               return (
                 <ScrollReveal key={prop.title} delayMs={idx * 35}>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 h-full">
-                    <Icon className="h-5 w-5 text-cyan-400 mb-3" />
-                    <h3 className="text-sm font-bold text-white">{prop.title}</h3>
-                    <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">{prop.desc}</p>
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 h-full shadow-2xs">
+                    <Icon className="h-5 w-5 text-[#7C3AED] mb-3" />
+                    <h3 className="text-sm font-bold text-slate-900">{prop.title}</h3>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{prop.desc}</p>
                   </div>
                 </ScrollReveal>
               );

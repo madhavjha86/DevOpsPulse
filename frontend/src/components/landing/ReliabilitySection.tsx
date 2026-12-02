@@ -14,12 +14,12 @@ import {
 import { ScrollReveal } from './ScrollReveal';
 
 const RECOVERY_STEPS = [
-  { label: 'Application Failure', sub: 'Latency spike or pod crash', icon: AlertTriangle, color: 'text-rose-400 border-rose-500/40 bg-rose-500/10' },
-  { label: 'Monitoring Alert', sub: 'Threshold or SLO rule fires', icon: Bell, color: 'text-amber-300 border-amber-500/40 bg-amber-500/10' },
-  { label: 'Incident Detection', sub: 'Tracked in Incident Control', icon: Activity, color: 'text-orange-300 border-orange-500/40 bg-orange-500/10' },
-  { label: 'AI-Assisted Diagnosis', sub: 'Root cause context surfaced', icon: Sparkles, color: 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10' },
-  { label: 'Policy-Based Recovery', sub: 'Operator-approved remediation', icon: SlidersHorizontal, color: 'text-purple-300 border-purple-500/40 bg-purple-500/10' },
-  { label: 'Health Verification', sub: 'Uptime probe confirms recovery', icon: CheckCircle2, color: 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10' },
+  { label: 'Application Failure', sub: 'Latency spike or pod crash', icon: AlertTriangle, color: 'text-rose-600 border-rose-200 bg-rose-50' },
+  { label: 'Monitoring Alert', sub: 'Threshold or SLO rule fires', icon: Bell, color: 'text-amber-700 border-amber-200 bg-amber-50' },
+  { label: 'Incident Detection', sub: 'Tracked in Incident Control', icon: Activity, color: 'text-orange-600 border-orange-200 bg-orange-50' },
+  { label: 'AI-Assisted Diagnosis', sub: 'Root cause context surfaced', icon: Sparkles, color: 'text-[#7C3AED] border-purple-200 bg-[#EDE9FE]' },
+  { label: 'Policy-Based Recovery', sub: 'Operator-approved remediation', icon: SlidersHorizontal, color: 'text-indigo-600 border-indigo-200 bg-indigo-50' },
+  { label: 'Health Verification', sub: 'Uptime probe confirms recovery', icon: CheckCircle2, color: 'text-emerald-700 border-emerald-200 bg-emerald-50' },
 ];
 
 const RELIABILITY_CAPABILITIES = [
@@ -80,30 +80,29 @@ export const ReliabilitySection: React.FC = () => {
   }, []);
 
   return (
-    <section id="reliability" className="py-20 sm:py-24 border-t border-white/10 bg-[#060B1A]/70">
+    <section id="reliability" className="py-20 sm:py-24 border-y border-slate-200/80 bg-white/75 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
               SRE &amp; Resilience Architecture
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Built for Resilient Infrastructure.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               Conceptual incident detection and policy-gated recovery loop designed to shorten investigation cycles while maintaining human governance.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Conceptual Recovery Loop */}
         <ScrollReveal>
           <div className="glass-dark-card rounded-3xl p-5 sm:p-7 mb-10">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#7C3AED]">
                 Conceptual Recovery Workflow
               </span>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-[11px] text-slate-500 font-mono">
                 Step {stepIndex + 1}/{RECOVERY_STEPS.length}: {RECOVERY_STEPS[stepIndex].label}
               </span>
             </div>
@@ -119,8 +118,8 @@ export const ReliabilitySection: React.FC = () => {
                     onClick={() => setStepIndex(idx)}
                     className={`relative flex flex-col items-start rounded-2xl border p-4 text-left transition-all ${
                       active
-                        ? 'border-cyan-400/70 bg-cyan-500/15 shadow-lg shadow-cyan-500/15 scale-[1.02]'
-                        : 'border-white/10 bg-white/[0.02] hover:border-white/20'
+                        ? 'border-[#7C3AED] bg-[#F5F3FF] shadow-md shadow-purple-500/10 scale-[1.02]'
+                        : 'border-slate-200 bg-white hover:border-purple-200'
                     }`}
                   >
                     <div className="flex w-full items-center justify-between mb-3">
@@ -130,14 +129,14 @@ export const ReliabilitySection: React.FC = () => {
                       {idx < RECOVERY_STEPS.length - 1 && (
                         <ArrowRight
                           className={`hidden lg:block h-4 w-4 ${
-                            active ? 'text-cyan-300 animate-pulse' : 'text-slate-600'
+                            active ? 'text-[#7C3AED] animate-pulse' : 'text-slate-300'
                           }`}
                           aria-hidden="true"
                         />
                       )}
                     </div>
-                    <div className="text-xs font-bold text-white">{step.label}</div>
-                    <div className="mt-1 text-[11px] text-slate-400">{step.sub}</div>
+                    <div className="text-xs font-bold text-slate-900">{step.label}</div>
+                    <div className="mt-1 text-[11px] text-slate-500">{step.sub}</div>
                   </button>
                 );
               })}
@@ -145,7 +144,6 @@ export const ReliabilitySection: React.FC = () => {
           </div>
         </ScrollReveal>
 
-        {/* Reliability Capabilities Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {RELIABILITY_CAPABILITIES.map((cap, idx) => {
             const Icon = cap.icon;
@@ -155,23 +153,23 @@ export const ReliabilitySection: React.FC = () => {
                 delayMs={idx * 40}
                 className={idx === RELIABILITY_CAPABILITIES.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''}
               >
-                <div className="glass-dark-card rounded-2xl p-5 h-full hover:border-cyan-400/40 transition-colors">
+                <div className="glass-dark-card rounded-2xl p-5 h-full hover:border-purple-300 transition-colors">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDE9FE] border border-purple-200 text-[#7C3AED]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${
                         cap.badge === 'Active'
-                          ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
-                          : 'border-purple-400/30 bg-purple-500/10 text-purple-200'
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                          : 'border-purple-200 bg-[#EDE9FE] text-[#7C3AED]'
                       }`}
                     >
                       {cap.badge}
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold text-white">{cap.title}</h3>
-                  <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">{cap.desc}</p>
+                  <h3 className="text-sm font-bold text-slate-900">{cap.title}</h3>
+                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{cap.desc}</p>
                 </div>
               </ScrollReveal>
             );

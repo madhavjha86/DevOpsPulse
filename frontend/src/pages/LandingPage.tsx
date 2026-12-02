@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
+import { AnimatedBackground } from '@/components/layout/AnimatedBackground';
 import { Navbar } from '@/components/landing/Navbar';
 import { Hero } from '@/components/landing/Hero';
 import { TechnologyMarquee } from '@/components/landing/TechnologyMarquee';
@@ -24,7 +25,7 @@ const FinOpsShowcase = lazy(() =>
 
 const SectionFallback: React.FC = () => (
   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <div className="h-64 rounded-3xl border border-white/10 bg-white/[0.02] animate-pulse" />
+    <div className="h-64 rounded-3xl border border-slate-200 bg-white/80 animate-pulse" />
   </div>
 );
 
@@ -34,41 +35,46 @@ export const LandingPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#050816] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden relative">
-      {/* Subtle Futuristic Grid Backdrop */}
+    <div className="min-h-screen bg-[#FAFBFF] text-slate-900 font-sans antialiased selection:bg-purple-100 selection:text-[#7C3AED] overflow-x-hidden relative">
+      {/* Signature DevOpsPulse Lavender/Purple Ambient Waves */}
+      <AnimatedBackground />
+
+      {/* Subtle Engineering Grid Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-cyber-grid opacity-45 -z-20"
+        className="pointer-events-none fixed inset-0 bg-cyber-grid opacity-55 z-0"
       />
 
-      <Navbar />
+      <div className="relative z-10">
+        <Navbar />
 
-      <main>
-        <Hero />
-        <TechnologyMarquee />
-        <ProblemSection />
-        <FeaturesBento />
-        <WorkflowSection />
+        <main>
+          <Hero />
+          <TechnologyMarquee />
+          <ProblemSection />
+          <FeaturesBento />
+          <WorkflowSection />
 
-        <Suspense fallback={<SectionFallback />}>
-          <DashboardPreview />
-        </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <DashboardPreview />
+          </Suspense>
 
-        <AICopilotShowcase />
+          <AICopilotShowcase />
 
-        <Suspense fallback={<SectionFallback />}>
-          <FinOpsShowcase />
-        </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <FinOpsShowcase />
+          </Suspense>
 
-        <ReliabilitySection />
-        <SolutionsSection />
-        <SecuritySection />
-        <RoadmapSection />
-        <FAQSection />
-        <FinalCTA />
-      </main>
+          <ReliabilitySection />
+          <SolutionsSection />
+          <SecuritySection />
+          <RoadmapSection />
+          <FAQSection />
+          <FinalCTA />
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 };

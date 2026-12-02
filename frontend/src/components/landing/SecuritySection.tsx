@@ -56,17 +56,17 @@ const SECURITY_CONTROLS = [
 
 export const SecuritySection: React.FC = () => {
   return (
-    <section id="security" className="py-20 sm:py-24 border-t border-white/10 bg-[#060B1A]/75">
+    <section id="security" className="py-20 sm:py-24 border-y border-slate-200/80 bg-white/75 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
               Platform Security Controls
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Security at Every Layer.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               Practical application-level safeguards built into DevOpsPulse authentication, multi-tenant APIs, secret management, and audited remote execution.
             </p>
           </div>
@@ -77,12 +77,12 @@ export const SecuritySection: React.FC = () => {
             const Icon = ctrl.icon;
             return (
               <ScrollReveal key={ctrl.title} delayMs={idx * 35}>
-                <div className="glass-dark-card rounded-2xl p-5 h-full hover:border-cyan-400/40 transition-colors">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 mb-3">
+                <div className="glass-dark-card rounded-2xl p-5 h-full hover:border-purple-300 transition-colors">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDE9FE] border border-purple-200 text-[#7C3AED] mb-3">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-sm font-bold text-white">{ctrl.title}</h3>
-                  <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">{ctrl.desc}</p>
+                  <h3 className="text-sm font-bold text-slate-900">{ctrl.title}</h3>
+                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{ctrl.desc}</p>
                 </div>
               </ScrollReveal>
             );

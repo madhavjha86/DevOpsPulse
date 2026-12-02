@@ -69,13 +69,13 @@ export const ProblemSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
               Why Unified Operations Matter
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Modern Infrastructure Shouldn&apos;t Be This Complicated.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               Instead of stitching together separate dashboards, scripts, and alerts, DevOpsPulse connects core engineering workflows under one operational layer.
             </p>
           </div>
@@ -90,28 +90,28 @@ export const ProblemSection: React.FC = () => {
                 delayMs={idx * 50}
                 className={idx === PROBLEMS.length - 1 ? 'md:col-span-2 lg:col-span-3' : ''}
               >
-                <div className="glass-dark-card rounded-2xl p-6 h-full hover:border-cyan-400/40 transition-all duration-300 group">
+                <div className="glass-dark-card rounded-2xl p-6 h-full hover:border-purple-300 hover:shadow-lg transition-all duration-300 group">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-400 group-hover:scale-105 transition-transform">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 border border-rose-200 text-rose-600 group-hover:scale-105 transition-transform">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-base font-bold text-white">{item.title}</h3>
+                    <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
                   </div>
 
                   <div className="space-y-3 text-xs leading-relaxed">
-                    <div className="rounded-xl border border-rose-500/15 bg-rose-950/20 p-3 text-slate-300">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-rose-400 mb-1">
+                    <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-3 text-slate-700">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-rose-600 mb-1">
                         Operational Friction
                       </span>
                       {item.challenge}
                     </div>
 
-                    <div className="flex justify-center text-cyan-400/70" aria-hidden="true">
+                    <div className="flex justify-center text-[#7C3AED]" aria-hidden="true">
                       <ArrowRight className="h-3.5 w-3.5 rotate-90" />
                     </div>
 
-                    <div className="rounded-xl border border-cyan-500/20 bg-cyan-950/20 p-3 text-slate-200">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-1">
+                    <div className="rounded-xl border border-purple-200/80 bg-[#F5F3FF] p-3 text-slate-700">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#7C3AED] mb-1">
                         How DevOpsPulse Addresses It
                       </span>
                       {item.solution}
